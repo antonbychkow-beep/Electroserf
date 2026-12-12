@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 export function initLogo(canvas, host) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false });
+  let renderer; try { renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false }); } catch (e) { return false; }
   const dpr = Math.min(devicePixelRatio, 2); renderer.setPixelRatio(dpr);
   const scene = new THREE.Scene();
   const cam = new THREE.OrthographicCamera(0, 1, 0, 1, -1, 1);
@@ -10,7 +10,7 @@ export function initLogo(canvas, host) {
   const mat = new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
     uniforms: { k: { value: dpr } },
-    vertexShader: 'attribute float mix_;varying float m;uniform float k;void main(){m=mix_;gl_PointSize=2.4*k;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    vertexShader: 'attribute float mix_;varying float m;uniform float k;void main(){m=mix_;gl_PointSize=2.6*k;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
     fragmentShader: 'varying float m;void main(){if(length(gl_PointCoord-.5)>.5)discard;gl_FragColor=vec4(mix(vec3(.95,.97,.98),vec3(.36,.96,.9),m),.9);}',
   });
   function build() {
@@ -22,8 +22,8 @@ export function initLogo(canvas, host) {
     const tw = c.measureText('Electroserf').width; if (tw > W * .9) { fs *= W * .9 / tw; c.font = `italic 900 ${fs}px Literata, Georgia, serif`; }
     c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillStyle = '#fff';
     c.fillText('Electroserf', W / 2, H * .5 + fs * .3);
-    const d = c.getImageData(0, 0, W, H).data, step = Math.max(3, Math.round(W / 420)), list = [];
-    for (let y = 0; y < H; y += step) for (let x = 0; x < W; x += step) if (d[(y * W + x) * 4 + 3] > 128) list.push(x + (Math.random() - .5) * step, y + (Math.random() - .5) * step);
+    const d = c.getImageData(0, 0, W, H).data, step = Math.max(2, Math.round(W / 560)), list = [];
+    for (let y = 0; y < H; y += step) for (let x = 0; x < W; x += step) if (d[(y * W + x) * 4 + 3] > 128) list.push(x, y);
     N = list.length / 2; home = new Float32Array(list); pos = new Float32Array(N * 3); vel = new Float32Array(N * 2);
     const m = new Float32Array(N);
     for (let i = 0; i < N; i++) { pos[i*3] = Math.random() * W; pos[i*3+1] = H + Math.random() * H; m[i] = home[i*2] / W; }

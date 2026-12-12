@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@1,7..72,900&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=3">
 <script type="importmap">{"imports":{"three":"./js/vendor/three.module.min.js"}}</script>
 </head>
 <body>
@@ -54,10 +54,6 @@
         <span class="hero__line" aria-hidden="true">Оседлай</span>
         <span class="hero__line hero__line--accent" aria-hidden="true">волну<svg class="hero__under"><use href="#wave"/></svg></span>
       </h1>
-      <button class="sound" id="sound" type="button" aria-pressed="false">
-        <span class="sound__icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        <span><b data-on="Выключить звук" data-off="Включить звук">Включить звук</b><small>видео на фоне</small></span>
-      </button>
     </div>
     <div class="hero__right">
       <p class="hero__lead">Электросёрфы и гидрофойлы, которым не нужны ни ветер, ни волны, ни бензин. До 88 км/ч на любой воде.</p>
@@ -242,22 +238,19 @@
       </div>
     </header>
     <div class="steps" id="steps">
-      <article class="step" data-reveal>
-        <svg class="step__wave" aria-hidden="true"><use href="#wave"/></svg><span class="step__n" aria-hidden="true">01</span>
+      <article class="step" data-reveal><span class="step__n" aria-hidden="true">01</span>
         <h3>Доставка</h3>
         <strong>0 ₽</strong>
         <p class="step__cap">по Москве и Московской области</p>
         <ul><li>В любую страну мира — стоимость считаем по удалённости региона.</li><li>Срок — 2 недели, отдельные модели под заказ до 3 месяцев.</li></ul>
       </article>
-      <article class="step" data-reveal>
-        <svg class="step__wave" aria-hidden="true"><use href="#wave"/></svg><span class="step__n" aria-hidden="true">02</span>
+      <article class="step" data-reveal><span class="step__n" aria-hidden="true">02</span>
         <h3>Оплата</h3>
         <strong>2 способа</strong>
         <p class="step__cap">наличными или по счёту</p>
         <ul><li>Наличный расчёт при получении.</li><li>Выставляем счёт для юридических лиц.</li></ul>
       </article>
-      <article class="step" data-reveal>
-        <svg class="step__wave" aria-hidden="true"><use href="#wave"/></svg><span class="step__n" aria-hidden="true">03</span>
+      <article class="step" data-reveal><span class="step__n" aria-hidden="true">03</span>
         <h3>Гарантия</h3>
         <strong>1 год</strong>
         <p class="step__cap">на всю технику</p>
@@ -317,6 +310,6 @@
   </form>
 </dialog>
 
-<script type="module" src="js/main.js"></script>
+<script type="module" src="js/main.js?v=3"></script>
 </body>
 </html>

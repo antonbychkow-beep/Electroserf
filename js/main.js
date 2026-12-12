@@ -100,8 +100,7 @@ $('#next').onclick = () => track.scrollBy({ left: step(), behavior: 'smooth' });
 
 /* ---------- видео первого экрана ---------- */
 (function hero() {
-  const media = $('#heroMedia'), box = $('#heroVideo'), btn = $('#sound'), label = $('b', btn);
-  let setMute = () => {}, muted = true;
+  const media = $('#heroMedia'), box = $('#heroVideo');
   const ready = () => box.classList.add('is-playing');
   const yt = () => {
     const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s);
@@ -110,8 +109,7 @@ $('#next').onclick = () => track.scrollBy({ left: step(), behavior: 'smooth' });
     window.onYouTubeIframeAPIReady = () => {
       const p = new YT.Player(holder, { videoId: media.dataset.yt, playerVars: { autoplay: 1, controls: 0, mute: 1, playsinline: 1, rel: 0, modestbranding: 1, disablekb: 1, start, end, iv_load_policy: 3 },
         events: { onReady: e => { e.target.mute(); e.target.playVideo(); },
-          onStateChange: e => { if (e.data === 1) { ready(); } if (e.data === 0) { p.seekTo(start); p.playVideo(); } } } });
-      setMute = m => m ? p.mute() : (p.unMute(), p.setVolume(60));
+          onStateChange: e => { if (e.data === 1) ready(); if (e.data === 0) { p.seekTo(start); p.playVideo(); } } } });
       setInterval(() => { try { if (p.getCurrentTime() >= end - .2) p.seekTo(start); } catch (e) {} }, 400);
     };
   };
@@ -120,11 +118,6 @@ $('#next').onclick = () => track.scrollBy({ left: step(), behavior: 'smooth' });
   v.addEventListener('playing', ready); v.addEventListener('error', () => { v.remove(); yt(); });
   v.src = media.dataset.src; box.appendChild(v);
   const pl = v.play(); pl && pl.catch(() => {});
-  setMute = m => { v.muted = m; };
-  btn.addEventListener('click', () => {
-    muted = !muted; setMute(muted); btn.setAttribute('aria-pressed', !muted);
-    label.textContent = muted ? label.dataset.off : label.dataset.on;
-  });
   new IntersectionObserver(([e]) => { const m = $('video', box); if (m) e.isIntersecting ? m.play().catch(() => {}) : m.pause(); }).observe(media);
 })();
 
