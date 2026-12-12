@@ -51,7 +51,14 @@ new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.clos
 $$('.sec .h2').forEach(h => new IntersectionObserver(([e], o) => { if (e.isIntersecting) { h.closest('.sec').classList.add('is-seen'); o.disconnect(); } }, { threshold: .4 }).observe(h));
 
 /* ---------- подсветка плиток ---------- */
-$$('.tile').forEach(t => t.addEventListener('pointermove', e => { const r = t.getBoundingClientRect(); t.style.setProperty('--mx', e.clientX - r.left + 'px'); t.style.setProperty('--my', e.clientY - r.top + 'px'); }));
+/* круги на воде от места, куда зашёл курсор */
+$$('.tile, .step').forEach(t => t.addEventListener('pointerenter', e => {
+  if (reduce) return;
+  const r = t.getBoundingClientRect(), s = document.createElement('span'); s.className = 'ripple';
+  s.style.left = e.clientX - r.left + 'px'; s.style.top = e.clientY - r.top + 'px';
+  t.appendChild(s); setTimeout(() => s.remove(), 1300);
+}));
+$$('.tile, .step').forEach(t => t.addEventListener('pointermove', e => { const r = t.getBoundingClientRect(); t.style.setProperty('--mx', e.clientX - r.left + 'px'); t.style.setProperty('--my', e.clientY - r.top + 'px'); }));
 
 /* ---------- бегущая строка: скорость зависит от скролла ---------- */
 const mq = $('#marquee'), g0 = $('.marquee__group', mq);
@@ -66,7 +73,7 @@ if (!reduce) (function loop() {
 
 /* ---------- товары ---------- */
 const waves = (() => {
-  const p = d => `<path d="${d}" fill="none" stroke="%235cf5e6" stroke-opacity="%OP%" stroke-width="1.4"/>`;
+  const p = d => `<path d='${d}' fill='none' stroke='%235cf5e6' stroke-opacity='%OP%' stroke-width='1.4'/>`;
   const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='312' height='120' viewBox='0 0 312 120'>` +
     [[70,.5],[84,.32],[98,.18]].map(([y,o]) => p(`M0 ${y} C52 ${y-22} 104 ${y+22} 156 ${y} S260 ${y-22} 312 ${y}`).replace('%OP%', o)).join('') + '</svg>';
   return `url("data:image/svg+xml,${svg.replace(/</g,'%3C').replace(/>/g,'%3E').replace(/#/g,'%23')}")`;
@@ -144,8 +151,36 @@ $$('[data-form]').forEach(f => f.addEventListener('submit', e => {
 /* ---------- three.js: волна, брызги, логотип ---------- */
 const lazy = (el, fn, margin = '300px') => new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); fn(); } }, { rootMargin: margin }).observe(el);
 lazy($('#hero'), () => import('./spray.js').then(m => m.initSpray($('#spray'), $('#hero'))).catch(console.warn), '0px');
-lazy($('#dive'), () => import('./wave.js').then(m => m.createWave($('#waveCanvas'), { mode: 'top', board: true, boardSrc: 'assets/img/board-wave.webp' })).catch(console.warn));
+lazy($('#dive'), () => import('./wave.js').then(m => { waveApi = m.createWave($('#waveCanvas'), { mode: 'top', board: true, boardSrc: MODELS[0].src }); mTimer = setTimeout(() => showModel(1), 5000); }).catch(console.warn));
 lazy($('#footLogo'), () => import('./logo-particles.js').then(m => m.initLogo($('#logoCanvas'), $('#footLogo'))).catch(console.warn));
 
 $$('.check input').forEach(i => i.addEventListener('change', () => i.closest('.check').classList.remove('is-bad')));
 $$('.check input').forEach(i => i.addEventListener('invalid', () => i.closest('.check').classList.add('is-bad')));
+
+/* ---------- счётчик чисел ---------- */
+$$('[data-count]').forEach(el => new IntersectionObserver(([e], o) => {
+  if (!e.isIntersecting) return; o.disconnect();
+  const to = +el.dataset.count, t0 = performance.now();
+  (function f(n) { const k = Math.min(1, (n - t0) / 1400); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); })(t0);
+}, { threshold: .6 }).observe(el));
+
+/* ---------- смена досок на волне ---------- */
+const MODELS = [
+  { n: 'Электросёрф JF02', s: '65 км/ч · 20 кВт · карбон', src: 'assets/img/board-jf02.webp' },
+  { n: 'Электросёрф RUSH WAVE ES0803', s: '65 км/ч · 7,5–20 кВт · карбон', src: 'assets/img/board-es0803.webp' },
+  { n: 'Электросёрф RX Sport', s: 'до 60 км/ч · 15–28 кВт · карбон', src: 'assets/img/board-rx.webp' },
+  { n: 'Электросёрф Jetsurf', s: '55 км/ч · 7,5–20 кВт · карбон', src: 'assets/img/board-jetsurf.webp' },
+];
+let waveApi = null, mi = 0, mTimer = 0;
+const dots = $('#diveDots');
+dots.innerHTML = MODELS.map((m, i) => `<button type="button" aria-label="${m.n}"${i ? '' : ' class="is-on"'}></button>`).join('');
+function showModel(i) {
+  mi = (i + MODELS.length) % MODELS.length;
+  const box = $('#diveModel'), m = MODELS[mi];
+  box.classList.add('is-swap');
+  waveApi && waveApi.setBoard(m.src);
+  setTimeout(() => { $('#diveName').textContent = m.n; $('#diveSpec').textContent = m.s; glue(box); box.classList.remove('is-swap'); }, 420);
+  $$('button', dots).forEach((b, k) => { b.classList.remove('is-on'); void b.offsetWidth; b.classList.toggle('is-on', k === mi); });
+  clearTimeout(mTimer); mTimer = setTimeout(() => showModel(mi + 1), 5000);
+}
+$$('button', dots).forEach((b, k) => b.addEventListener('click', () => showModel(k)));

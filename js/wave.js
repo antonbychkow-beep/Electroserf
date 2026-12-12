@@ -202,6 +202,8 @@ export function createWave(canvas, opts = {}) {
 
   // ---------- доска ----------
   let boardMesh = null, glowMesh = null;
+  const fade = { v: 1, to: 1 };
+  const BL = params.mode === 'top' ? 6.2 : 5.6;
   const boardReady = new Promise((resolve) => {
     if (!params.board) return resolve();
     new THREE.TextureLoader().load(params.boardSrc, (tex) => {
@@ -244,6 +246,8 @@ export function createWave(canvas, opts = {}) {
     const e = 0.8;
     const sx = (heightAt(x + e, z, t) - heightAt(x - e, z, t)) / (2 * e);
     const sz = (heightAt(x, z + e, t) - heightAt(x, z - e, t)) / (2 * e);
+    fade.v += (fade.to - fade.v) * 0.14;
+    boardMesh.material.opacity = fade.v; glowMesh.material.opacity = fade.v;
     boardMesh.position.set(x, y, z);
     boardMesh.rotation.set(0, 0, 0);
     // лёжа на воде, нос по курсу
@@ -319,5 +323,18 @@ export function createWave(canvas, opts = {}) {
     const sx = (heightAt(boat.x + e, boat.y, t) - heightAt(boat.x - e, boat.y, t)) / (2 * e);
     return { x: (v.x + 1) / 2, y: (1 - v.y) / 2, tilt: Math.atan(sx) };
   }
-  return { frame, boardScreen, boardAt, renderer };
+  function setBoard(src) {
+    if (!boardMesh) return;
+    fade.to = 0;
+    setTimeout(() => {
+      new THREE.TextureLoader().load(src, (tex) => {
+        tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+        const ar = tex.image.width / tex.image.height;
+        boardMesh.material.map.dispose(); boardMesh.material.map = tex; boardMesh.material.needsUpdate = true;
+        boardMesh.geometry.dispose(); boardMesh.geometry = new THREE.PlaneGeometry(BL * ar, BL);
+        fade.to = 1;
+      }, undefined, () => { fade.to = 1; });
+    }, 420);
+  }
+  return { frame, boardScreen, boardAt, renderer, setBoard };
 }

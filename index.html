@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@1,7..72,900&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/style.css?v=4">
 <script type="importmap">{"imports":{"three":"./js/vendor/three.module.min.js"}}</script>
 </head>
 <body>
@@ -84,10 +84,11 @@
 
 <!-- ============ 2. Каталог ============ -->
 <section class="sec catalog" id="catalog">
+  <div class="sec__waves" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="wrap">
     <header class="sec__head">
       <div>
-        <p class="tag">Каталог · 28 моделей</p>
+        <p class="tag">Каталог · <span data-count="28">28</span> моделей</p>
         <h2 class="h2">Выбери<br><span class="acc">стихию<svg class="h2__under"><use href="#wave"/></svg></span></h2>
       </div>
       <div class="sec__aside">
@@ -164,7 +165,15 @@
       </div>
     </div>
     <div class="track" id="track"></div>
-    <p class="hits__note">Нет нужной модели в наличии? Привезём под заказ до 3 месяцев — с трек-номером. <button class="link" type="button" data-order="Заявка на модель под заказ">Оставить заявку →</button></p>
+    <div class="order-banner" data-reveal>
+      <svg class="order-banner__wave" aria-hidden="true"><use href="#wave"/></svg>
+      <div class="order-banner__text">
+        <h3>Нет нужной модели в наличии?</h3>
+        <p>Привезём под заказ за 2 недели, отдельные модели — до 3 месяцев. Пришлём трек-номер и заранее согласуем сроки.</p>
+      </div>
+      <ul class="order-banner__facts"><li><b>2 нед.</b><span>обычный срок</span></li><li><b>3 мес.</b><span>максимум</span></li><li><b>1 год</b><span>гарантия</span></li></ul>
+      <button class="btn btn--aqua" type="button" data-order="Заявка на модель под заказ">Оставить заявку <span aria-hidden="true">→</span></button>
+    </div>
   </div>
 </section>
 
@@ -172,6 +181,12 @@
 <section class="dive" id="dive">
   <canvas class="dive__canvas" id="waveCanvas" aria-hidden="true"></canvas>
   <div class="dive__shade"></div>
+  <div class="dive__model" id="diveModel" aria-live="polite">
+    <p class="dive__model-k">Сейчас на волне</p>
+    <p class="dive__model-n" id="diveName">Электросёрф JF02</p>
+    <p class="dive__model-s" id="diveSpec">65 км/ч · 20 кВт · карбон</p>
+    <div class="dive__dots" id="diveDots" role="tablist" aria-label="Модель"></div>
+  </div>
   <div class="wrap dive__inner">
     <p class="tag">Подбор за 3 минуты</p>
     <h2 class="h2 h2--dive">Поймаем<br><span class="acc">вашу волну</span></h2>
@@ -257,6 +272,13 @@
         <ul><li>Гарантия распространяется на все товары в магазине.</li><li>Аккумуляторы и запчасти к электросёрфам — в нашем каталоге.</li></ul>
       </article>
     </div>
+    <div class="route" data-reveal aria-label="География доставки">
+      <div class="route__pt"><i></i><b>Склад</b><span>Москва, Сельскохозяйственная 16а</span></div>
+      <div class="route__line" aria-hidden="true"><span class="route__dot"></span></div>
+      <div class="route__pt"><i></i><b>Московская область</b><span>доставка 0 ₽</span></div>
+      <div class="route__line" aria-hidden="true"><span class="route__dot"></span></div>
+      <div class="route__pt"><i></i><b>Весь мир</b><span>считаем по удалённости</span></div>
+    </div>
   </div>
 </section>
 </main>
@@ -310,6 +332,6 @@
   </form>
 </dialog>
 
-<script type="module" src="js/main.js?v=3"></script>
+<script type="module" src="js/main.js?v=4"></script>
 </body>
 </html>
