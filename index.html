@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Electroserf — интернет-магазин электросёрфов, гидрофойлов и электрокатеров в Москве</title>
+<title>Electroserf — интернет-магазин электросёрферов, гидрофойлов и электрокатеров в Москве</title>
 <meta name="description" content="Интернет-магазин водного электротранспорта в Москве: электросёрфы, электрогидрофойлы, электрокатера, подводные буксировщики, аксессуары и запчасти. Аренда, доставка, гарантия 1 год.">
 <meta name="theme-color" content="#03070d">
 <link rel="icon" href="assets/logowave.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@1,7..72,900&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=7">
 <script type="importmap">{"imports":{"three":"./js/vendor/three.module.min.js"}}</script>
 </head>
 <body>
@@ -49,7 +49,7 @@
 
   <div class="hero__inner">
     <div class="hero__left">
-      <p class="hero__label"><svg class="hero__labelwave"><use href="#wave"/></svg>Интернет-магазин электросёрфов, гидрофойлов и электрокатеров в Москве</p>
+      <p class="hero__label"><svg class="hero__labelwave"><use href="#wave"/></svg>Интернет-магазин электросёрферов, гидрофойлов и электрокатеров в Москве</p>
       <h1 class="hero__title" id="heroTitle" aria-label="Оседлай волну">
         <span class="hero__line" aria-hidden="true">Оседлай</span>
         <span class="hero__line hero__line--accent" aria-hidden="true">волну<svg class="hero__under"><use href="#wave"/></svg></span>
@@ -84,7 +84,7 @@
 
 <!-- ============ 2. Каталог ============ -->
 <section class="sec catalog" id="catalog">
-  <canvas class="cat-wave" id="catWave" aria-hidden="true"></canvas>
+  <div class="sec__waves" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="wrap">
     <header class="sec__head">
       <div>
@@ -183,8 +183,8 @@
   <div class="dive__shade"></div>
   <div class="dive__model" id="diveModel" aria-live="polite">
     <p class="dive__model-k">Сейчас на волне</p>
-    <p class="dive__model-n" id="diveName">Электрофойл Foil FREERIDE</p>
-    <p class="dive__model-s" id="diveSpec">40 км/ч · 36 кг · 15 кВт</p>
+    <p class="dive__model-n" id="diveName">Электросёрф JF02</p>
+    <p class="dive__model-s" id="diveSpec">65 км/ч · 20 кВт · карбон</p>
     <div class="dive__dots" id="diveDots" role="tablist" aria-label="Модель"></div>
   </div>
   <div class="wrap dive__inner">
@@ -290,7 +290,7 @@
     <a class="foot__brand" href="#top" aria-label="Electroserf — наверх">
       <svg class="foot__brandwave"><use href="#wave"/></svg><span>Electroserf</span>
     </a>
-    <p class="foot__about">Интернет-магазин электросёрфов, гидрофойлов, электрокатеров и подводных буксировщиков в Москве.</p>
+    <p class="foot__about">Интернет-магазин электросёрферов, гидрофойлов, электрокатеров и подводных буксировщиков в Москве.</p>
     <a class="btn btn--ghost foot__tg" href="https://t.me/Elektro_onik" target="_blank" rel="noopener">Наш Telegram <span aria-hidden="true">↗</span></a>
     <a class="foot__up" href="#top" aria-label="Наверх"><span aria-hidden="true">↑</span></a>
   </div>
@@ -341,6 +341,6 @@
   </form>
 </dialog>
 
-<script type="module" src="js/main.js?v=6"></script>
+<script type="module" src="js/main.js?v=7"></script>
 </body>
 </html>

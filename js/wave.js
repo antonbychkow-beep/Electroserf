@@ -9,7 +9,7 @@ export function createWave(canvas, opts = {}) {
     boardSrc: 'board.png',
     still: false,
     time: 6.0,
-    dpr: Math.min(window.devicePixelRatio || 1, 2),
+    dpr: Math.min(window.devicePixelRatio || 1, 1.5),
   }, opts);
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: !!params.preserve });
@@ -336,5 +336,5 @@ export function createWave(canvas, opts = {}) {
       }, undefined, () => { fade.to = 1; });
     }, 420);
   }
-  return { frame, boardScreen, boardAt, renderer, setBoard };
+  return { frame, boardScreen, boardAt, renderer, setBoard, ready: boardReady };
 }

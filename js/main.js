@@ -1,5 +1,4 @@
 import { PRODUCTS, fmt } from './data.js';
-import { topView } from './toptex.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -111,7 +110,8 @@ $('#next').onclick = () => track.scrollBy({ left: step(), behavior: 'smooth' });
   const media = $('#heroMedia'), box = $('#heroVideo');
   const ready = () => box.classList.add('is-playing');
   const yt = () => {
-    const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s);
+    const go = () => { const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s); };
+    document.readyState === 'complete' ? go() : addEventListener('load', go, { once: true });
     const holder = document.createElement('div'); box.appendChild(holder);
     const start = +media.dataset.ytStart, end = +media.dataset.ytEnd;
     window.onYouTubeIframeAPIReady = () => {
@@ -151,8 +151,8 @@ $$('[data-form]').forEach(f => f.addEventListener('submit', e => {
 
 /* ---------- three.js: волна, брызги, логотип ---------- */
 const lazy = (el, fn, margin = '300px') => new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); fn(); } }, { rootMargin: margin }).observe(el);
-lazy($('#hero'), () => import('./spray.js').then(m => m.initSpray($('#spray'), $('#hero'))).catch(console.warn), '0px');
-lazy($('#dive'), () => import('./wave.js').then(m => { waveApi = m.createWave($('#waveCanvas'), { mode: 'top', board: true, boardSrc: MODELS[0].src() }); mTimer = setTimeout(() => showModel(1), 5000); }).catch(console.warn));
+$('#hero').addEventListener('pointermove', () => import('./spray.js').then(m => m.initSpray($('#spray'), $('#hero'))).catch(console.warn), { once: true });
+lazy($('#dive'), () => import('./wave.js').then(m => { waveApi = m.createWave($('#waveCanvas'), { mode: 'top', board: true, boardSrc: MODELS[0].src() }); waveApi.ready.then(() => $('#waveCanvas').classList.add('is-ready')); mTimer = setTimeout(() => showModel(1), 5000); }).catch(console.warn));
 lazy($('#footLogo'), () => import('./logo-particles.js').then(m => m.initLogo($('#logoCanvas'), $('#footLogo'))).catch(console.warn));
 
 $$('.check input').forEach(i => i.addEventListener('change', () => i.closest('.check').classList.remove('is-bad')));
@@ -167,10 +167,10 @@ $$('[data-count]').forEach(el => new IntersectionObserver(([e], o) => {
 
 /* ---------- смена досок на волне ---------- */
 const MODELS = [
-  { n: 'Электрофойл Foil FREERIDE', s: '40 км/ч · 36 кг · 15 кВт', src: () => topView('foil') },
-  { n: 'Электрокатер TAIGA FORMULA EWE1', s: 'самый мощный и драйвовый', src: () => topView('boat') },
-  { n: 'Буксировщик SeaDart MAX', s: 'для дайвинга и фрирайда', src: () => topView('dartRed') },
-  { n: 'Буксировщик SeaDart FUN', s: 'для дайвинга и фрирайда', src: () => topView('dartWhite') },
+  { n: 'Электросёрф JF02', s: '65 км/ч · 20 кВт · карбон', src: () => 'assets/img/board-jf02.webp' },
+  { n: 'Электросёрф RUSH WAVE ES0803', s: '65 км/ч · 7,5–20 кВт · карбон', src: () => 'assets/img/board-es0803.webp' },
+  { n: 'Электросёрф RX Sport', s: 'до 60 км/ч · 15–28 кВт · карбон', src: () => 'assets/img/board-rx.webp' },
+  { n: 'Электросёрф Jetsurf', s: '55 км/ч · 7,5–20 кВт · карбон', src: () => 'assets/img/board-jetsurf.webp' },
 ];
 let waveApi = null, mi = 0, mTimer = 0;
 const dots = $('#diveDots');
@@ -186,5 +186,10 @@ function showModel(i) {
 }
 $$('button', dots).forEach((b, k) => b.addEventListener('click', () => showModel(k)));
 
-/* иммерсивные волны за заголовком каталога */
-lazy($('#catalog'), () => import('./wave.js').then(m => m.createWave($('#catWave'), { mode: 'top', board: false, wake: false, time: 3 })).catch(console.warn), '200px');
+
+/* заранее подгружаем three.js и доски, пока браузер свободен */
+const idle = window.requestIdleCallback || (f => setTimeout(f, 1500));
+addEventListener('load', () => idle(() => {
+  import('./wave.js');
+  MODELS.forEach(m => { const i = new Image(); i.src = m.src(); });
+}, { timeout: 4000 }));
