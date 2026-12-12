@@ -67,7 +67,7 @@ for (let i = 0; i < 3; i++) mq.appendChild(g0.cloneNode(true));
 let mx = 0, speed = 1.1, lastY = scrollY;
 if (!reduce) (function loop() {
   const dy = Math.abs(scrollY - lastY); lastY = scrollY;
-  speed += (1.1 + Math.min(dy, 60) * .35 - speed) * .08;
+  speed = 1;
   mx -= speed; const gw = g0.offsetWidth; if (-mx >= gw) mx += gw;
   mq.style.transform = `translate3d(${mx}px,0,0)`; requestAnimationFrame(loop);
 })();
