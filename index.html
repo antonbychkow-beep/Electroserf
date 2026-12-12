@@ -33,7 +33,7 @@
     <a href="#delivery" data-spy="delivery">Доставка</a>
   </nav>
   <a class="head__tel" href="tel:+74991101350">+7 (499) 110-13-50</a>
-  <button class="btn btn--ghost btn--mag head__cta" type="button" data-order="Подбор доски">Подобрать доску</button>
+  <button class="btn btn--ghost head__cta" type="button" data-order="Подбор доски">Подобрать доску</button>
 </header>
 
 <main id="top">
@@ -65,8 +65,8 @@
         <li>до 88 км/ч</li><li>час на заряде</li><li>гарантия 1 год</li>
       </ul>
       <div class="hero__cta">
-        <a class="btn btn--aqua btn--mag" href="#catalog">Выбрать доску <span aria-hidden="true">→</span></a>
-        <a class="btn btn--ghost btn--mag" href="#rent">Аренда <em>от&nbsp;7&nbsp;000&nbsp;₽/ч</em></a>
+        <a class="btn btn--aqua" href="#catalog">Выбрать доску <span aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href="#rent">Аренда <em>от&nbsp;7&nbsp;000&nbsp;₽/ч</em></a>
       </div>
     </div>
   </div>
@@ -96,7 +96,7 @@
       </div>
       <div class="sec__aside">
         <p class="lead">Над водой, по воде или под ней — 28 моделей электротранспорта. В наличии или под заказ за 2 недели.</p>
-        <a class="btn btn--ghost btn--mag" href="#hits">Весь каталог <span aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href="#hits">Весь каталог <span aria-hidden="true">→</span></a>
       </div>
     </header>
 
@@ -180,20 +180,21 @@
     <p class="tag">Подбор за 3 минуты</p>
     <h2 class="h2 h2--dive">Поймаем<br><span class="acc">вашу волну</span></h2>
     <p class="lead lead--dive">Расскажите, где хотите кататься, — подберём доску под ваш вес, опыт и воду. Перезвоним за 3 минуты.</p>
-    <form class="capsule" data-form>
+    <form class="dive__form" data-form>
+      <div class="capsule">
       <input name="name" placeholder="Имя" autocomplete="given-name" aria-label="Имя">
       <input name="phone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" aria-label="Телефон" required inputmode="tel">
       <button class="btn btn--aqua" type="submit">Перезвоните мне <span aria-hidden="true">→</span></button>
+      </div>
+      <label class="check"><input type="checkbox" name="consent" required><span>Я согласен с <a href="#">политикой обработки персональных данных</a></span></label>
       <p class="form__ok" role="status" hidden>Спасибо! Перезвоним в течение 3 минут.</p>
     </form>
-    <p class="legal">Нажимая кнопку, вы соглашаетесь с <a href="#">политикой обработки персональных данных</a></p>
     <div class="promo">
       <b>−10%</b>
       <span><strong>Скидка 10% на первую покупку</strong><small>Подпишитесь на наш Telegram и оставьте заявку</small></span>
       <a class="promo__link" href="https://t.me/Elektro_onik" target="_blank" rel="noopener">Telegram ↗</a>
     </div>
   </div>
-  <p class="dive__hint"><i></i>Проведите курсором по воде</p>
 </section>
 
 <!-- ============ 5. Аренда ============ -->
@@ -241,23 +242,22 @@
       </div>
     </header>
     <div class="steps" id="steps">
-      <svg class="steps__line" id="stepsLine" aria-hidden="true"><path id="stepsPath" fill="none"/></svg>
       <article class="step" data-reveal>
-        <i class="dot" aria-hidden="true"></i>
+        <svg class="step__wave" aria-hidden="true"><use href="#wave"/></svg><span class="step__n" aria-hidden="true">01</span>
         <h3>Доставка</h3>
         <strong>0 ₽</strong>
         <p class="step__cap">по Москве и Московской области</p>
         <ul><li>В любую страну мира — стоимость считаем по удалённости региона.</li><li>Срок — 2 недели, отдельные модели под заказ до 3 месяцев.</li></ul>
       </article>
       <article class="step" data-reveal>
-        <i class="dot" aria-hidden="true"></i>
+        <svg class="step__wave" aria-hidden="true"><use href="#wave"/></svg><span class="step__n" aria-hidden="true">02</span>
         <h3>Оплата</h3>
         <strong>2 способа</strong>
         <p class="step__cap">наличными или по счёту</p>
         <ul><li>Наличный расчёт при получении.</li><li>Выставляем счёт для юридических лиц.</li></ul>
       </article>
       <article class="step" data-reveal>
-        <i class="dot" aria-hidden="true"></i>
+        <svg class="step__wave" aria-hidden="true"><use href="#wave"/></svg><span class="step__n" aria-hidden="true">03</span>
         <h3>Гарантия</h3>
         <strong>1 год</strong>
         <p class="step__cap">на всю технику</p>
@@ -313,7 +313,7 @@
     <input name="phone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" aria-label="Телефон" required inputmode="tel">
     <button class="btn btn--aqua" type="submit">Перезвоните мне <span aria-hidden="true">→</span></button>
     <p class="form__ok" role="status" hidden>Спасибо! Перезвоним в течение 3 минут.</p>
-    <p class="legal">Нажимая кнопку, вы соглашаетесь с <a href="#">политикой обработки персональных данных</a></p>
+    <label class="check"><input type="checkbox" name="consent" required><span>Я согласен с <a href="#">политикой обработки персональных данных</a></span></label>
   </form>
 </dialog>
 

@@ -50,13 +50,7 @@ $$('.sec__head').forEach(h => h.addEventListener('transitionend', () => {}));
 new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.closest('.sec').classList.add('is-seen')), { threshold: .3 }).observe($('#catalog .h2'));
 $$('.sec .h2').forEach(h => new IntersectionObserver(([e], o) => { if (e.isIntersecting) { h.closest('.sec').classList.add('is-seen'); o.disconnect(); } }, { threshold: .4 }).observe(h));
 
-/* ---------- магнитные кнопки, подсветка плиток, наклон карточек ---------- */
-if (fine && !reduce) {
-  $$('.btn--mag').forEach(b => {
-    b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .22}px,${(e.clientY - r.top - r.height / 2) * .35}px)`; });
-    b.addEventListener('pointerleave', () => b.style.transform = '');
-  });
-}
+/* ---------- подсветка плиток ---------- */
 $$('.tile').forEach(t => t.addEventListener('pointermove', e => { const r = t.getBoundingClientRect(); t.style.setProperty('--mx', e.clientX - r.left + 'px'); t.style.setProperty('--my', e.clientY - r.top + 'px'); }));
 
 /* ---------- бегущая строка: скорость зависит от скролла ---------- */
@@ -91,9 +85,7 @@ $$('.pcard').forEach(c => {
   c.addEventListener('pointermove', e => {
     const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
     c.style.setProperty('--gx', x * 100 + '%'); c.style.setProperty('--gy', y * 100 + '%');
-    if (fine && !reduce) c.style.transform = `perspective(900px) rotateY(${(x - .5) * 7}deg) rotateX(${(.5 - y) * 7}deg) translateY(-4px)`;
   });
-  c.addEventListener('pointerleave', () => c.style.transform = '');
 });
 function filter(cat) {
   $$('#tabs .tab').forEach(t => { const on = t.dataset.cat === cat; t.classList.toggle('is-on', on); t.setAttribute('aria-selected', on); });
@@ -105,17 +97,6 @@ $$('[data-filter]').forEach(a => a.addEventListener('click', () => filter(a.data
 const step = () => ($('.pcard:not([hidden])') || track).offsetWidth + 16;
 $('#prev').onclick = () => track.scrollBy({ left: -step(), behavior: 'smooth' });
 $('#next').onclick = () => track.scrollBy({ left: step(), behavior: 'smooth' });
-
-/* ---------- доставка: волновая линия ---------- */
-function drawSteps() {
-  const box = $('#steps'), w = box.offsetWidth, n = 3, cw = (w - 120) / 3;
-  const pts = Array.from({ length: n }, (_, i) => i * (cw + 60) + 21);
-  let d = `M0 50`; let x = 0;
-  pts.forEach((px, i) => { const y = i % 2 ? 66 : 34; d += ` C${(x + px) / 2} 50 ${(x + px) / 2} ${y} ${px} ${y}`; x = px; $$('.dot', box)[i].style.setProperty('--dy', y - 7 + 'px'); $$('.dot', box)[i].style.left = px - 7 + 'px'; });
-  d += ` C${(x + w) / 2} ${50} ${(x + w) / 2} 50 ${w} 50`;
-  $('#stepsPath').setAttribute('d', d); $('#stepsLine').setAttribute('viewBox', `0 0 ${w} 90`);
-}
-drawSteps(); new ResizeObserver(drawSteps).observe($('#steps'));
 
 /* ---------- видео первого экрана ---------- */
 (function hero() {
@@ -163,6 +144,7 @@ $$('input[type=tel]').forEach(i => i.addEventListener('input', () => {
 }));
 $$('[data-form]').forEach(f => f.addEventListener('submit', e => {
   e.preventDefault(); // демо: бэкенда нет
+  const ck = $('.check input', f); if (ck && !ck.checked) { ck.closest('.check').classList.add('is-bad'); ck.focus(); return; }
   $('.form__ok', f).hidden = false; f.reset();
 }));
 
@@ -171,3 +153,6 @@ const lazy = (el, fn, margin = '300px') => new IntersectionObserver(([e], o) => 
 lazy($('#hero'), () => import('./spray.js').then(m => m.initSpray($('#spray'), $('#hero'))).catch(console.warn), '0px');
 lazy($('#dive'), () => import('./wave.js').then(m => m.createWave($('#waveCanvas'), { mode: 'top', board: true, boardSrc: 'assets/img/board-wave.webp' })).catch(console.warn));
 lazy($('#footLogo'), () => import('./logo-particles.js').then(m => m.initLogo($('#logoCanvas'), $('#footLogo'))).catch(console.warn));
+
+$$('.check input').forEach(i => i.addEventListener('change', () => i.closest('.check').classList.remove('is-bad')));
+$$('.check input').forEach(i => i.addEventListener('invalid', () => i.closest('.check').classList.add('is-bad')));
