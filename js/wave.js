@@ -27,7 +27,7 @@ export function createWave(canvas, opts = {}) {
   }
 
   // Доска стоит на месте, вода и след бегут назад — так создаётся ощущение скорости
-  const boat = new THREE.Vector2(params.mode === 'top' ? 7 : 5.4, params.mode === 'top' ? -2 : 13.0);
+  const boat = params.wake === false ? new THREE.Vector2(900, 900) : new THREE.Vector2(params.mode === 'top' ? 7 : 5.4, params.mode === 'top' ? -2 : 13.0);
   const heading = new THREE.Vector2(params.mode === 'top' ? -0.42 : -0.55, params.mode === 'top' ? -1 : 1).normalize();
 
   // ---------- частицы воды ----------

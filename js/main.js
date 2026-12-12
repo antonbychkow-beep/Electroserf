@@ -1,4 +1,5 @@
 import { PRODUCTS, fmt } from './data.js';
+import { topView } from './toptex.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -151,7 +152,7 @@ $$('[data-form]').forEach(f => f.addEventListener('submit', e => {
 /* ---------- three.js: волна, брызги, логотип ---------- */
 const lazy = (el, fn, margin = '300px') => new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); fn(); } }, { rootMargin: margin }).observe(el);
 lazy($('#hero'), () => import('./spray.js').then(m => m.initSpray($('#spray'), $('#hero'))).catch(console.warn), '0px');
-lazy($('#dive'), () => import('./wave.js').then(m => { waveApi = m.createWave($('#waveCanvas'), { mode: 'top', board: true, boardSrc: MODELS[0].src }); mTimer = setTimeout(() => showModel(1), 5000); }).catch(console.warn));
+lazy($('#dive'), () => import('./wave.js').then(m => { waveApi = m.createWave($('#waveCanvas'), { mode: 'top', board: true, boardSrc: MODELS[0].src() }); mTimer = setTimeout(() => showModel(1), 5000); }).catch(console.warn));
 lazy($('#footLogo'), () => import('./logo-particles.js').then(m => m.initLogo($('#logoCanvas'), $('#footLogo'))).catch(console.warn));
 
 $$('.check input').forEach(i => i.addEventListener('change', () => i.closest('.check').classList.remove('is-bad')));
@@ -166,10 +167,10 @@ $$('[data-count]').forEach(el => new IntersectionObserver(([e], o) => {
 
 /* ---------- смена досок на волне ---------- */
 const MODELS = [
-  { n: 'Электросёрф JF02', s: '65 км/ч · 20 кВт · карбон', src: 'assets/img/board-jf02.webp' },
-  { n: 'Электросёрф RUSH WAVE ES0803', s: '65 км/ч · 7,5–20 кВт · карбон', src: 'assets/img/board-es0803.webp' },
-  { n: 'Электросёрф RX Sport', s: 'до 60 км/ч · 15–28 кВт · карбон', src: 'assets/img/board-rx.webp' },
-  { n: 'Электросёрф Jetsurf', s: '55 км/ч · 7,5–20 кВт · карбон', src: 'assets/img/board-jetsurf.webp' },
+  { n: 'Электрофойл Foil FREERIDE', s: '40 км/ч · 36 кг · 15 кВт', src: () => topView('foil') },
+  { n: 'Электрокатер TAIGA FORMULA EWE1', s: 'самый мощный и драйвовый', src: () => topView('boat') },
+  { n: 'Буксировщик SeaDart MAX', s: 'для дайвинга и фрирайда', src: () => topView('dartRed') },
+  { n: 'Буксировщик SeaDart FUN', s: 'для дайвинга и фрирайда', src: () => topView('dartWhite') },
 ];
 let waveApi = null, mi = 0, mTimer = 0;
 const dots = $('#diveDots');
@@ -178,9 +179,12 @@ function showModel(i) {
   mi = (i + MODELS.length) % MODELS.length;
   const box = $('#diveModel'), m = MODELS[mi];
   box.classList.add('is-swap');
-  waveApi && waveApi.setBoard(m.src);
+  waveApi && waveApi.setBoard(m.src());
   setTimeout(() => { $('#diveName').textContent = m.n; $('#diveSpec').textContent = m.s; glue(box); box.classList.remove('is-swap'); }, 420);
   $$('button', dots).forEach((b, k) => { b.classList.remove('is-on'); void b.offsetWidth; b.classList.toggle('is-on', k === mi); });
   clearTimeout(mTimer); mTimer = setTimeout(() => showModel(mi + 1), 5000);
 }
 $$('button', dots).forEach((b, k) => b.addEventListener('click', () => showModel(k)));
+
+/* иммерсивные волны за заголовком каталога */
+lazy($('#catalog'), () => import('./wave.js').then(m => m.createWave($('#catWave'), { mode: 'top', board: false, wake: false, time: 3 })).catch(console.warn), '200px');
