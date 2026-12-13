@@ -1,0 +1,107 @@
+<!--
+title: Аренда электросёрфов, электрофойлов и гидроциклов в Москве — Electroserf
+desc: Почасовая аренда электросёрфа JetSurf, электрофойла и электрогидроцикла в Москве: от 7 000 ₽ в час. Оставьте заявку — перезвоним и договоримся о времени.
+page: rent
+script: page
+-->
+<main id="top">
+<section class="phero phero--photo">
+  <img class="phero__bg" src="assets/img/pier.webp" alt="" fetchpriority="high">
+  <div class="phero__shade"></div>
+  <div class="wrap phero__in">
+    <nav class="crumbs" aria-label="Навигация"><a href="./">Главная</a><span aria-hidden="true">/</span><span>Аренда</span></nav>
+    <div class="phero__row">
+      <div>
+        <p class="tag">Аренда в Москве</p>
+        <h1 class="h1">Сначала<span class="acc">попробуйте<svg class="h2__under"><use href="#wave"/></svg></span></h1>
+      </div>
+      <div class="phero__aside">
+        <p class="lead">Прокатитесь на электросёрфе, фойле или гидроцикле, прежде чем выбирать свой. Почасовая аренда — от 7 000 ₽ в час.</p>
+        <ul class="pills"><li>электро foil</li><li>jetsurf</li><li>гидроцикл</li></ul>
+        <button class="btn btn--aqua" type="button" data-order="Аренда">Забронировать <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--tight rent">
+  <div class="wrap">
+    <header class="sec__head">
+      <div>
+        <p class="tag">Что можно взять</p>
+        <h2 class="h2 h2--md">Три способа<br><span class="acc">прокатиться</span></h2>
+      </div>
+    </header>
+    <div class="rents">
+      <article class="rcard" data-reveal>
+        <div class="rcard__media"><span class="badge">почасовая аренда</span><img src="assets/img/foil-freeride.webp" alt="Электро Foil" loading="lazy"></div>
+        <h3>Электро Foil</h3>
+        <p>Летите над водой на подводном крыле — тихо и плавно.</p>
+        <div class="rcard__foot"><span class="price">7 000 ₽<small>за час</small></span><button class="btn btn--aqua" type="button" data-order="Аренда: Электро Foil">Арендовать <span aria-hidden="true">→</span></button></div>
+      </article>
+      <article class="rcard rcard--photo" data-reveal>
+        <div class="rcard__media"><span class="badge">почасовая аренда</span><img src="assets/img/taiga-photo.webp" alt="Электрогидроцикл" loading="lazy"></div>
+        <h3>Электрогидроцикл</h3>
+        <p>Электрокатер Тайга: сидя, с рулём и без бензина.</p>
+        <div class="rcard__foot"><span class="price">12 000 ₽<small>за час</small></span><button class="btn btn--ghost" type="button" data-order="Аренда: Электрогидроцикл">Арендовать <span aria-hidden="true">→</span></button></div>
+      </article>
+      <article class="rcard" data-reveal>
+        <div class="rcard__media"><span class="badge">почасовая аренда</span><img class="rot" src="assets/img/board-jetsurf.webp" alt="Электро JetSurf" loading="lazy"></div>
+        <h3>Электро JetSurf</h3>
+        <p>Классика электросёрфинга: стоя, на скорости, с брызгами.</p>
+        <div class="rcard__foot"><span class="price">7 000 ₽<small>за час</small></span><button class="btn btn--ghost" type="button" data-order="Аренда: Электро JetSurf">Арендовать <span aria-hidden="true">→</span></button></div>
+      </article>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section class="sec sec--tight">
+  <div class="wrap">
+    <header class="sec__head">
+      <div>
+        <p class="tag">Как это работает</p>
+        <h2 class="h2 h2--md">От заявки<br><span class="acc">до воды</span></h2>
+      </div>
+    </header>
+    <ol class="flow">
+      <li class="flow__i spot" data-reveal><span class="flow__n">01</span><h3>Заявка</h3><p>Оставляете телефон на сайте или звоните: +7 (499) 110-13-50.</p></li>
+      <li class="flow__i spot" data-reveal><span class="flow__n">02</span><h3>Созвон</h3><p>Перезваниваем, помогаем выбрать технику и договариваемся о дне и времени.</p></li>
+      <li class="flow__i spot" data-reveal><span class="flow__n">03</span><h3>Катание</h3><p>Приезжаете и катаетесь. Оплата — за каждый час аренды.</p></li>
+      <li class="flow__i flow__i--cta" data-reveal><h3>Понравилось?</h3><p>Ту же модель можно купить — подберём комплектацию и доставим.</p><a class="btn btn--ghost" href="catalog.html">В каталог <span aria-hidden="true">→</span></a></li>
+    </ol>
+  </div>
+</section>
+
+<section class="dive dive--end" id="dive">
+  <canvas class="dive__canvas" id="waveCanvas" aria-hidden="true"></canvas>
+  <div class="dive__shade"></div>
+  <div class="dive__model" id="diveModel" aria-live="polite">
+    <p class="dive__model-k">Сейчас на волне</p>
+    <p class="dive__model-n" id="diveName">Электросёрф JF02</p>
+    <p class="dive__model-s" id="diveSpec">65 км/ч · 20 кВт · карбон</p>
+    <div class="dive__dots" id="diveDots" role="tablist" aria-label="Модель"></div>
+  </div>
+  <div class="wrap dive__inner">
+    <p class="tag">Бронирование</p>
+    <h2 class="h2 h2--dive">Забронируйте<br><span class="acc">катание</span></h2>
+    <p class="lead lead--dive">Оставьте телефон — перезвоним, подскажем, что выбрать, и договоримся о дне и времени.</p>
+    <form class="dive__form" data-form>
+      <div class="capsule">
+      <input name="name" placeholder="Имя" autocomplete="given-name" aria-label="Имя">
+      <input name="phone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" aria-label="Телефон" required inputmode="tel">
+      <button class="btn btn--aqua" type="submit">Перезвоните мне <span aria-hidden="true">→</span></button>
+      </div>
+      <label class="check"><input type="checkbox" name="consent" required><span>Я согласен с <a href="privacy.html">политикой обработки персональных данных</a></span></label>
+      <p class="form__ok" role="status" hidden>Спасибо! Перезвоним в течение 3 минут.</p>
+    </form>
+    <div class="promo">
+      <b>−10%</b>
+      <span><strong>Скидка 10% на первую покупку</strong><small>Подпишитесь на наш Telegram и оставьте заявку</small></span>
+      <a class="promo__link" href="https://t.me/Elektro_onik" target="_blank" rel="noopener">Telegram ↗</a>
+    </div>
+  </div>
+</section>
+
+
+</main>

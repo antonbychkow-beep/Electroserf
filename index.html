@@ -10,27 +10,26 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@1,7..72,900&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=7">
+<link rel="stylesheet" href="css/style.css?v=9">
 <script type="importmap">{"imports":{"three":"./js/vendor/three.module.min.js"}}</script>
 </head>
-<body>
 
+<body data-page="home">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="wave" viewBox="0 0 108 14"><path fill="currentColor" d="M74.49 0L76.36 0C88.22.26 99.08 6.38 108 13.59L108 14L105.42 14C105.69 13.88 106.24 13.63 106.51 13.5C96.91 10.05 86.71 7.62 76.44 8.53C60.48 10.42 44.51 13.52 28.36 12.62C18.87 11.9 9.65 9.43.33 7.68C8.08 6.8 15.93 7.63 23.66 8.46C36.07 9.24 48.75 7.82 60.37 3.23C64.85 1.34 69.62.17 74.49 0Z"/></symbol>
 </svg>
 
-<!-- ============ Шапка (закреплена) ============ -->
 <header class="head" id="head">
-  <a class="logo" href="#top" aria-label="Electroserf — на главную">
+  <a class="logo" href="./" aria-label="Electroserf — на главную">
     <svg class="logo__wave"><use href="#wave"/></svg><span>Electroserf</span>
   </a>
   <nav class="nav" aria-label="Основное меню">
-    <a href="#catalog" data-spy="catalog">Электросёрфы</a>
-    <a href="#catalog">Гидрофойлы</a>
-    <a href="#catalog">Катера</a>
-    <a href="#catalog">Буксировщики</a>
-    <a href="#rent" data-spy="rent">Аренда</a>
-    <a href="#delivery" data-spy="delivery">Доставка</a>
+    <a href="catalog.html" data-page="catalog">Каталог</a>
+    <a href="catalog.html?cat=surf" data-cat-link="surf">Электросёрфы</a>
+    <a href="catalog.html?cat=foil" data-cat-link="foil">Гидрофойлы</a>
+    <a href="rent.html" data-page="rent">Аренда</a>
+    <a href="delivery.html" data-page="delivery">Доставка</a>
+    <a href="contacts.html" data-page="contacts">Контакты</a>
   </nav>
   <a class="head__tel" href="tel:+74991101350">+7 (499) 110-13-50</a>
   <button class="btn btn--ghost head__cta" type="button" data-order="Подбор доски">Подобрать доску</button>
@@ -93,12 +92,12 @@
       </div>
       <div class="sec__aside">
         <p class="lead">Над водой, по воде или под ней — 28 моделей электротранспорта. В наличии или под заказ за 2 недели.</p>
-        <a class="btn btn--ghost" href="#hits">Весь каталог <span aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href="catalog.html">Весь каталог <span aria-hidden="true">→</span></a>
       </div>
     </header>
 
     <div class="bento">
-      <a class="tile tile--surf" href="#hits" data-filter="surf" data-reveal>
+      <a class="tile tile--surf" href="catalog.html?cat=surf" data-reveal>
         <img class="tile__photo" src="assets/img/surf-photo.webp" alt="Электросёрф на воде" loading="lazy">
         <span class="tile__tag">По воде</span><span class="tile__arrow" aria-hidden="true">↗</span>
         <div class="tile__body">
@@ -107,29 +106,29 @@
           <p>12 моделей · от 295 000 ₽ · до 88 км/ч</p>
         </div>
       </a>
-      <a class="tile tile--foil" href="#hits" data-filter="foil" data-reveal>
+      <a class="tile tile--foil" href="catalog.html?cat=foil" data-reveal>
         <img class="tile__art" src="assets/img/foil-freeride.webp" alt="" loading="lazy">
         <span class="tile__tag">Над водой</span><span class="tile__arrow" aria-hidden="true">↗</span>
         <div class="tile__body"><h3>Гидрофойлы</h3><p>4 модели · от 980 000 ₽</p></div>
       </a>
-      <a class="tile tile--boat" href="#hits" data-filter="boat" data-reveal>
+      <a class="tile tile--boat" href="catalog.html?cat=boat" data-reveal>
         <img class="tile__art" src="assets/img/taiga-formula.webp" alt="" loading="lazy">
         <span class="tile__tag">По воде</span><span class="tile__arrow" aria-hidden="true">↗</span>
         <div class="tile__body"><h3>Электро&shy;катера</h3><p>4 модели · от 690 000 ₽</p></div>
       </a>
-      <a class="tile tile--sub" href="#hits" data-filter="sub" data-reveal>
+      <a class="tile tile--sub" href="catalog.html?cat=sub" data-reveal>
         <img class="tile__art" src="assets/img/seadart-red.webp" alt="" loading="lazy">
         <span class="tile__tag">Под водой</span><span class="tile__arrow" aria-hidden="true">↗</span>
         <div class="tile__body"><h3>Букси&shy;ровщики</h3><p>4 модели · от 1 790 000 ₽</p></div>
       </a>
     </div>
     <div class="bento bento--low">
-      <a class="tile tile--acc" href="#hits" data-reveal>
+      <a class="tile tile--acc" href="catalog.html?cat=acc" data-reveal>
         <img class="tile__art" src="assets/img/battery.webp" alt="" loading="lazy">
         <span class="tile__tag">Для техники</span><span class="tile__arrow" aria-hidden="true">↗</span>
         <div class="tile__body"><h3>Аксессуары<br>и батареи</h3><p>от 40 000 ₽</p></div>
       </a>
-      <a class="tile tile--rent" href="#rent" data-reveal>
+      <a class="tile tile--rent" href="rent.html" data-reveal>
         <img class="tile__photo" src="assets/img/pier.webp" alt="Электросёрфы на пирсе" loading="lazy">
         <span class="tile__tag">Попробовать</span><span class="tile__arrow" aria-hidden="true">↗</span>
         <div class="tile__body"><h3>Аренда<br>от 7 000 ₽/ч</h3><p>электро foil · jetsurf · гидроцикл</p></div>
@@ -197,7 +196,7 @@
       <input name="phone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" aria-label="Телефон" required inputmode="tel">
       <button class="btn btn--aqua" type="submit">Перезвоните мне <span aria-hidden="true">→</span></button>
       </div>
-      <label class="check"><input type="checkbox" name="consent" required><span>Я согласен с <a href="#">политикой обработки персональных данных</a></span></label>
+      <label class="check"><input type="checkbox" name="consent" required><span>Я согласен с <a href="privacy.html">политикой обработки персональных данных</a></span></label>
       <p class="form__ok" role="status" hidden>Спасибо! Перезвоним в течение 3 минут.</p>
     </form>
     <div class="promo">
@@ -218,6 +217,7 @@
       </div>
       <div class="sec__aside">
         <p class="lead">Прокатитесь на электросёрфе, фойле или гидроцикле, прежде чем выбирать свой. Оставьте заявку — перезвоним и договоримся о времени.</p>
+        <a class="btn btn--ghost" href="rent.html">Всё об аренде <span aria-hidden="true">→</span></a>
       </div>
     </header>
     <div class="rents">
@@ -251,6 +251,9 @@
         <p class="tag">Как купить</p>
         <h2 class="h2 h2--md">Без сюрпризов<br><span class="acc">после оплаты</span></h2>
       </div>
+      <div class="sec__aside">
+        <a class="btn btn--ghost" href="delivery.html">Доставка и гарантия <span aria-hidden="true">→</span></a>
+      </div>
     </header>
     <div class="steps" id="steps">
       <article class="step" data-reveal><span class="step__n" aria-hidden="true">01</span>
@@ -282,12 +285,10 @@
   </div>
 </section>
 </main>
-
-<!-- ============ 7. Подвал ============ -->
 <footer class="foot" id="contacts">
   <div class="foot__waves" aria-hidden="true"><i></i><i></i></div>
   <div class="wrap foot__top">
-    <a class="foot__brand" href="#top" aria-label="Electroserf — наверх">
+    <a class="foot__brand" href="./" aria-label="Electroserf — на главную">
       <svg class="foot__brandwave"><use href="#wave"/></svg><span>Electroserf</span>
     </a>
     <p class="foot__about">Интернет-магазин электросёрферов, гидрофойлов, электрокатеров и подводных буксировщиков в Москве.</p>
@@ -297,11 +298,11 @@
   <div class="wrap foot__grid">
     <nav class="foot__col" aria-label="Каталог">
       <h4>Каталог</h4>
-      <a href="#catalog">Электросёрфы</a><a href="#catalog">Гидрофойлы</a><a href="#catalog">Электрокатера</a><a href="#catalog">Подводные буксировщики</a><a href="#catalog">Аксессуары и запчасти</a>
+      <a href="catalog.html?cat=surf">Электросёрфы</a><a href="catalog.html?cat=foil">Гидрофойлы</a><a href="catalog.html?cat=boat">Электрокатера</a><a href="catalog.html?cat=sub">Подводные буксировщики</a><a href="catalog.html?cat=acc">Аксессуары и запчасти</a>
     </nav>
     <nav class="foot__col" aria-label="Покупателям">
       <h4>Покупателям</h4>
-      <a href="#rent">Аренда</a><a href="#delivery">Доставка и оплата</a><a href="#delivery">Гарантия</a><a href="#hits">Опт и розница</a>
+      <a href="rent.html">Аренда</a><a href="delivery.html">Доставка и оплата</a><a href="delivery.html#warranty">Гарантия</a><a href="product.html?id=opt">Опт и розница</a><a href="contacts.html">Контакты</a>
     </nav>
     <div class="foot__contact">
       <h4>Связаться</h4>
@@ -322,11 +323,10 @@
   </div>
   <div class="wrap foot__bottom">
     <span>© Electroserf, интернет-магазин водного электротранспорта</span>
-    <a href="#">Политика конфиденциальности</a>
+    <a href="privacy.html">Политика конфиденциальности</a>
   </div>
 </footer>
 
-<!-- ============ Окно заявки ============ -->
 <dialog class="modal" id="order">
   <form method="dialog" class="modal__close"><button aria-label="Закрыть">✕</button></form>
   <form class="modal__form" data-form>
@@ -337,10 +337,10 @@
     <input name="phone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" aria-label="Телефон" required inputmode="tel">
     <button class="btn btn--aqua" type="submit">Перезвоните мне <span aria-hidden="true">→</span></button>
     <p class="form__ok" role="status" hidden>Спасибо! Перезвоним в течение 3 минут.</p>
-    <label class="check"><input type="checkbox" name="consent" required><span>Я согласен с <a href="#">политикой обработки персональных данных</a></span></label>
+    <label class="check"><input type="checkbox" name="consent" required><span>Я согласен с <a href="privacy.html">политикой обработки персональных данных</a></span></label>
   </form>
 </dialog>
 
-<script type="module" src="js/main.js?v=7"></script>
+<script type="module" src="js/main.js?v=9"></script>
 </body>
 </html>

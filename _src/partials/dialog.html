@@ -1,0 +1,13 @@
+<dialog class="modal" id="order">
+  <form method="dialog" class="modal__close"><button aria-label="Закрыть">✕</button></form>
+  <form class="modal__form" data-form>
+    <p class="tag">Заявка</p>
+    <h3 id="orderTitle">Перезвоним за 3 минуты</h3>
+    <input type="hidden" name="topic" id="orderTopic">
+    <input name="name" placeholder="Имя" autocomplete="given-name" aria-label="Имя">
+    <input name="phone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" aria-label="Телефон" required inputmode="tel">
+    <button class="btn btn--aqua" type="submit">Перезвоните мне <span aria-hidden="true">→</span></button>
+    <p class="form__ok" role="status" hidden>Спасибо! Перезвоним в течение 3 минут.</p>
+    <label class="check"><input type="checkbox" name="consent" required><span>Я согласен с <a href="privacy.html">политикой обработки персональных данных</a></span></label>
+  </form>
+</dialog>

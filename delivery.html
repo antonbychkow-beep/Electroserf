@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Доставка, оплата и гарантия — Electroserf</title>
+<meta name="description" content="Доставка водного электротранспорта по Москве и Московской области бесплатно, по России — по удалённости региона. Оплата наличными или по счёту. Гарантия 1 год.">
+<meta name="theme-color" content="#03070d">
+<link rel="icon" href="assets/logowave.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@1,7..72,900&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=9">
+<script type="importmap">{"imports":{"three":"./js/vendor/three.module.min.js"}}</script>
+</head>
+
+<body data-page="delivery">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wave" viewBox="0 0 108 14"><path fill="currentColor" d="M74.49 0L76.36 0C88.22.26 99.08 6.38 108 13.59L108 14L105.42 14C105.69 13.88 106.24 13.63 106.51 13.5C96.91 10.05 86.71 7.62 76.44 8.53C60.48 10.42 44.51 13.52 28.36 12.62C18.87 11.9 9.65 9.43.33 7.68C8.08 6.8 15.93 7.63 23.66 8.46C36.07 9.24 48.75 7.82 60.37 3.23C64.85 1.34 69.62.17 74.49 0Z"/></symbol>
+</svg>
+
+<header class="head" id="head">
+  <a class="logo" href="./" aria-label="Electroserf — на главную">
+    <svg class="logo__wave"><use href="#wave"/></svg><span>Electroserf</span>
+  </a>
+  <nav class="nav" aria-label="Основное меню">
+    <a href="catalog.html" data-page="catalog">Каталог</a>
+    <a href="catalog.html?cat=surf" data-cat-link="surf">Электросёрфы</a>
+    <a href="catalog.html?cat=foil" data-cat-link="foil">Гидрофойлы</a>
+    <a href="rent.html" data-page="rent">Аренда</a>
+    <a href="delivery.html" data-page="delivery" aria-current="page">Доставка</a>
+    <a href="contacts.html" data-page="contacts">Контакты</a>
+  </nav>
+  <a class="head__tel" href="tel:+74991101350">+7 (499) 110-13-50</a>
+  <button class="btn btn--ghost head__cta" type="button" data-order="Подбор доски">Подобрать доску</button>
+</header>
+
+<main id="top">
+<section class="phero phero--catalog">
+  <div class="sec__waves" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="wrap phero__in">
+    <nav class="crumbs" aria-label="Навигация"><a href="./">Главная</a><span aria-hidden="true">/</span><span>Доставка и гарантия</span></nav>
+    <div class="phero__row">
+      <div>
+        <p class="tag">Как купить</p>
+        <h1 class="h1">Без сюрпризов<span class="acc">после оплаты<svg class="h2__under"><use href="#wave"/></svg></span></h1>
+      </div>
+      <div class="phero__aside">
+        <p class="lead">Привезём бесплатно по Москве и области, отправим в любой регион России. Оплата наличными или по счёту, гарантия — год на всю технику.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--tight delivery" id="delivery">
+  <div class="wrap">
+    <div class="steps" id="steps">
+      <article class="step" data-reveal><span class="step__n" aria-hidden="true">01</span>
+        <h3>Доставка</h3>
+        <strong>0 ₽</strong>
+        <p class="step__cap">по Москве и Московской области</p>
+        <ul><li>По всей России — стоимость считаем по удалённости региона.</li><li>Срок — 2 недели, отдельные модели под заказ до 3 месяцев.</li></ul>
+      </article>
+      <article class="step" data-reveal><span class="step__n" aria-hidden="true">02</span>
+        <h3>Оплата</h3>
+        <strong>2 способа</strong>
+        <p class="step__cap">наличными или по счёту</p>
+        <ul><li>Наличный расчёт при получении.</li><li>Выставляем счёт для юридических лиц.</li></ul>
+      </article>
+      <article class="step" data-reveal><span class="step__n" aria-hidden="true">03</span>
+        <h3>Гарантия</h3>
+        <strong>1 год</strong>
+        <p class="step__cap">на всю технику</p>
+        <ul><li>Гарантия распространяется на все товары в магазине.</li><li>Аккумуляторы и запчасти к электросёрфам — в нашем каталоге.</li></ul>
+      </article>
+    </div>
+    <div class="route" data-reveal aria-label="География доставки">
+      <div class="route__pt"><i></i><b>Склад</b><span>Москва, Сельскохозяйственная 16а</span></div>
+      <div class="route__line" aria-hidden="true"><span class="route__dot"></span></div>
+      <div class="route__pt"><i></i><b>Московская область</b><span>доставка 0 ₽</span></div>
+      <div class="route__line" aria-hidden="true"><span class="route__dot"></span></div>
+      <div class="route__pt"><i></i><b>Вся Россия</b><span>считаем по удалённости региона</span></div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section class="sec sec--tight">
+  <div class="wrap info">
+    <article class="info__row" id="shipping" data-reveal>
+      <div class="info__k"><span class="info__n">01</span><h2>Доставка</h2></div>
+      <div class="info__v">
+        <p class="info__big">0 ₽ по Москве и Московской области</p>
+        <ul class="ticks"><li>По всей России — стоимость считаем по удалённости региона.</li><li>Обычный срок — 2 недели. Отдельные модели под заказ — до 3 месяцев.</li><li>Для заказов под заказ присылаем трек-номер.</li></ul>
+      </div>
+    </article>
+    <article class="info__row" id="payment" data-reveal>
+      <div class="info__k"><span class="info__n">02</span><h2>Оплата</h2></div>
+      <div class="info__v">
+        <p class="info__big">Наличными или по счёту</p>
+        <ul class="ticks"><li>Наличный расчёт при получении.</li><li>Выставляем счёт для юридических лиц.</li></ul>
+      </div>
+    </article>
+    <article class="info__row" id="warranty" data-reveal>
+      <div class="info__k"><span class="info__n">03</span><h2>Гарантия</h2></div>
+      <div class="info__v">
+        <p class="info__big">1 год на всю технику</p>
+        <ul class="ticks"><li>Гарантия распространяется на все товары в магазине.</li><li>Аккумуляторы и запчасти к электросёрфам — <a href="catalog.html?cat=acc">в нашем каталоге</a>.</li></ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="sec sec--tight">
+  <div class="wrap faqwrap">
+    <div>
+      <p class="tag">Вопросы</p>
+      <h2 class="h2 h2--md">Коротко<br><span class="acc">о главном</span></h2>
+      <p class="lead faq__lead">Не нашли ответ — позвоните: <a href="tel:+74991101350">+7 (499) 110-13-50</a></p>
+    </div>
+    <div class="faq">
+      <details open><summary>Сколько стоит доставка по Москве?</summary><p>По Москве и Московской области доставка бесплатная.</p></details>
+      <details><summary>Доставляете в другие города?</summary><p>Да, по всей России. Стоимость считаем по удалённости региона — назовите город, и мы рассчитаем.</p></details>
+      <details><summary>Как быстро привезёте?</summary><p>Обычно за 2 недели. Отдельные модели под заказ — до 3 месяцев, с трек-номером.</p></details>
+      <details><summary>Как оплатить?</summary><p>Наличными при получении или по счёту — для юридических лиц.</p></details>
+      <details><summary>Какая гарантия?</summary><p>1 год на всю технику в магазине.</p></details>
+      <details><summary>Где купить аккумулятор или запчасти?</summary><p>Аккумуляторы и аксессуары к электросёрфам — <a href="catalog.html?cat=acc">в каталоге</a>. Если нужной детали нет — оставьте заявку.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--tight">
+  <div class="wrap">
+    <div class="order-banner" data-reveal>
+      <svg class="order-banner__wave" aria-hidden="true"><use href="#wave"/></svg>
+      <div class="order-banner__text">
+        <h3>Рассчитаем доставку в ваш город</h3>
+        <p>Оставьте телефон — перезвоним, назовём стоимость и срок.</p>
+      </div>
+      <button class="btn btn--aqua" type="button" data-order="Расчёт доставки">Рассчитать <span aria-hidden="true">→</span></button>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot" id="contacts">
+  <div class="foot__waves" aria-hidden="true"><i></i><i></i></div>
+  <div class="wrap foot__top">
+    <a class="foot__brand" href="./" aria-label="Electroserf — на главную">
+      <svg class="foot__brandwave"><use href="#wave"/></svg><span>Electroserf</span>
+    </a>
+    <p class="foot__about">Интернет-магазин электросёрферов, гидрофойлов, электрокатеров и подводных буксировщиков в Москве.</p>
+    <a class="btn btn--ghost foot__tg" href="https://t.me/Elektro_onik" target="_blank" rel="noopener">Наш Telegram <span aria-hidden="true">↗</span></a>
+    <a class="foot__up" href="#top" aria-label="Наверх"><span aria-hidden="true">↑</span></a>
+  </div>
+  <div class="wrap foot__grid">
+    <nav class="foot__col" aria-label="Каталог">
+      <h4>Каталог</h4>
+      <a href="catalog.html?cat=surf">Электросёрфы</a><a href="catalog.html?cat=foil">Гидрофойлы</a><a href="catalog.html?cat=boat">Электрокатера</a><a href="catalog.html?cat=sub">Подводные буксировщики</a><a href="catalog.html?cat=acc">Аксессуары и запчасти</a>
+    </nav>
+    <nav class="foot__col" aria-label="Покупателям">
+      <h4>Покупателям</h4>
+      <a href="rent.html">Аренда</a><a href="delivery.html">Доставка и оплата</a><a href="delivery.html#warranty">Гарантия</a><a href="product.html?id=opt">Опт и розница</a><a href="contacts.html">Контакты</a>
+    </nav>
+    <div class="foot__contact">
+      <h4>Связаться</h4>
+      <a class="foot__tel" href="tel:+74991101350">+7 (499) 110-13-50</a>
+      <a href="mailto:electrocraft24.7@gmail.com">electrocraft24.7@gmail.com</a>
+      <p>Москва, Сельскохозяйственная ул., 16а</p>
+      <div class="socials">
+        <a href="https://t.me/Elektro_onik" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://wa.me/79639245426" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://www.youtube.com/channel/UCdqbUuSqQd9L1pVieiXEqtw" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://instagram.com/elektroo_nik" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </div>
+  <div class="foot__logo" id="footLogo">
+    <canvas id="logoCanvas" aria-hidden="true"></canvas>
+    <p class="foot__logo-fallback">Electroserf</p>
+  </div>
+  <div class="wrap foot__bottom">
+    <span>© Electroserf, интернет-магазин водного электротранспорта</span>
+    <a href="privacy.html">Политика конфиденциальности</a>
+  </div>
+</footer>
+
+<dialog class="modal" id="order">
+  <form method="dialog" class="modal__close"><button aria-label="Закрыть">✕</button></form>
+  <form class="modal__form" data-form>
+    <p class="tag">Заявка</p>
+    <h3 id="orderTitle">Перезвоним за 3 минуты</h3>
+    <input type="hidden" name="topic" id="orderTopic">
+    <input name="name" placeholder="Имя" autocomplete="given-name" aria-label="Имя">
+    <input name="phone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" aria-label="Телефон" required inputmode="tel">
+    <button class="btn btn--aqua" type="submit">Перезвоните мне <span aria-hidden="true">→</span></button>
+    <p class="form__ok" role="status" hidden>Спасибо! Перезвоним в течение 3 минут.</p>
+    <label class="check"><input type="checkbox" name="consent" required><span>Я согласен с <a href="privacy.html">политикой обработки персональных данных</a></span></label>
+  </form>
+</dialog>
+
+<script type="module" src="js/page.js?v=9"></script>
+</body>
+</html>
