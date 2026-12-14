@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@1,7..72,900&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=10">
+<link rel="stylesheet" href="css/style.css?v=11">
 <script type="importmap">{"imports":{"three":"./js/vendor/three.module.min.js"}}</script>
 </head>
 
@@ -87,8 +87,8 @@
 <section class="sec sec--tight">
   <div class="wrap">
     <div class="map" data-reveal>
-      <div class="map__frame" id="map" data-src="https://yandex.ru/map-widget/v1/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%A1%D0%B5%D0%BB%D1%8C%D1%81%D0%BA%D0%BE%D1%85%D0%BE%D0%B7%D1%8F%D0%B9%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2C%2016%D0%B0&z=15">
-        <button class="map__load btn btn--ghost" type="button">Показать карту</button>
+      <div class="map__frame" id="map">
+        <iframe src="https://yandex.ru/map-widget/v1/?mode=search&amp;text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%A1%D0%B5%D0%BB%D1%8C%D1%81%D0%BA%D0%BE%D1%85%D0%BE%D0%B7%D1%8F%D0%B9%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2C%2016%D0%B0&amp;z=16" title="Карта: Москва, Сельскохозяйственная ул., 16а" loading="lazy" allowfullscreen></iframe>
       </div>
       <div class="map__card">
         <p class="tag">Ждём в гости</p>
@@ -136,7 +136,7 @@
     </nav>
     <nav class="foot__col" aria-label="Покупателям">
       <h4>Покупателям</h4>
-      <a href="rent.html">Аренда</a><a href="delivery.html">Доставка и оплата</a><a href="delivery.html#warranty">Гарантия</a><a href="product.html?id=opt">Опт и розница</a><a href="contacts.html">Контакты</a>
+      <a href="rent.html">Аренда</a><a href="delivery.html">Доставка и оплата</a><a href="delivery.html#warranty">Гарантия</a><a href="opt.html">Опт и розница</a><a href="contacts.html">Контакты</a>
     </nav>
     <div class="foot__contact">
       <h4>Связаться</h4>
@@ -157,7 +157,7 @@
   </div>
   <div class="wrap foot__bottom">
     <span>© Electroserf, интернет-магазин водного электротранспорта</span>
-    <a href="privacy.html">Политика конфиденциальности</a>
+    <div class="foot__legal"><span class="foot__made">Создание&nbsp;сайта</span><a href="privacy.html">Политика конфиденциальности</a></div>
   </div>
 </footer>
 
@@ -175,6 +175,6 @@
   </form>
 </dialog>
 
-<script type="module" src="js/page.js?v=10"></script>
+<script type="module" src="js/page.js?v=11"></script>
 </body>
 </html>

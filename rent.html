@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@1,7..72,900&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=10">
+<link rel="stylesheet" href="css/style.css?v=11">
 <script type="importmap">{"imports":{"three":"./js/vendor/three.module.min.js"}}</script>
 </head>
 
@@ -39,21 +39,19 @@
 </header>
 
 <main id="top">
-<section class="phero phero--photo">
-  <img class="phero__bg" src="assets/img/pier.webp" alt="" fetchpriority="high">
-  <div class="phero__shade"></div>
+<section class="phero phero--split">
+  <div class="sec__waves" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="wrap phero__in">
     <nav class="crumbs" aria-label="Навигация"><a href="./">Главная</a><span aria-hidden="true">/</span><span>Аренда</span></nav>
     <div class="phero__row">
-      <div>
+      <div class="phero__text">
         <p class="tag">Аренда в Москве</p>
         <h1 class="h1">Сначала<span class="acc">попробуйте<svg class="h2__under"><use href="#wave"/></svg></span></h1>
-      </div>
-      <div class="phero__aside">
         <p class="lead">Прокатитесь на электросёрфе, фойле или гидроцикле, прежде чем выбирать свой. Почасовая аренда — от 7 000 ₽ в час.</p>
         <ul class="pills"><li>электро foil</li><li>jetsurf</li><li>гидроцикл</li></ul>
         <button class="btn btn--aqua" type="button" data-order="Аренда">Забронировать <span aria-hidden="true">→</span></button>
       </div>
+      <figure class="phero__photo"><img src="assets/img/pier.webp" alt="Электросёрфы на причале" fetchpriority="high" width="771" height="524"></figure>
     </div>
   </div>
 </section>
@@ -156,7 +154,7 @@
     </nav>
     <nav class="foot__col" aria-label="Покупателям">
       <h4>Покупателям</h4>
-      <a href="rent.html">Аренда</a><a href="delivery.html">Доставка и оплата</a><a href="delivery.html#warranty">Гарантия</a><a href="product.html?id=opt">Опт и розница</a><a href="contacts.html">Контакты</a>
+      <a href="rent.html">Аренда</a><a href="delivery.html">Доставка и оплата</a><a href="delivery.html#warranty">Гарантия</a><a href="opt.html">Опт и розница</a><a href="contacts.html">Контакты</a>
     </nav>
     <div class="foot__contact">
       <h4>Связаться</h4>
@@ -177,7 +175,7 @@
   </div>
   <div class="wrap foot__bottom">
     <span>© Electroserf, интернет-магазин водного электротранспорта</span>
-    <a href="privacy.html">Политика конфиденциальности</a>
+    <div class="foot__legal"><span class="foot__made">Создание&nbsp;сайта</span><a href="privacy.html">Политика конфиденциальности</a></div>
   </div>
 </footer>
 
@@ -195,6 +193,6 @@
   </form>
 </dialog>
 
-<script type="module" src="js/page.js?v=10"></script>
+<script type="module" src="js/page.js?v=11"></script>
 </body>
 </html>

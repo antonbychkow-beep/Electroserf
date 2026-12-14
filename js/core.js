@@ -29,7 +29,7 @@ const waves = (() => {
 document.documentElement.style.setProperty('--waves', waves);
 
 /* ---------- карточка товара ---------- */
-export const productUrl = p => `product.html?id=${p.id}`;
+export const productUrl = p => p.id === 'opt' ? 'opt.html' : `product.html?id=${p.id}`;
 export const imgUrl = path => `assets/img/${path}.webp`;
 export function card(p) {
   const meta = p.chips.length ? `<ul class="chips">${p.chips.map(c => `<li>${c}</li>`).join('')}</ul>` : `<p class="pcard__tag">${p.lead || CATS[p.cat]}</p>`;

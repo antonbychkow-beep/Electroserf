@@ -799,3 +799,96 @@ input:not([type=checkbox]):focus{outline:none;border-color:var(--aqua);backgroun
 }
 @media (max-width:560px){.pinfo__name,.pcard h3{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}}
 @media (max-width:560px){.pinfo__name{font-size:clamp(30px,8.8vw,44px)}}
+
+/* ================= правки после проверки ================= */
+/* окно заявки: плашка не растягивается */
+.modal .tag{justify-self:start;margin-bottom:2px}
+.modal h3{padding-right:36px}
+
+/* шапка страниц: заголовок не налезает на правую колонку */
+.h1{font-size:clamp(64px,8.6vw,132px)}
+.h1--md{font-size:clamp(54px,6.6vw,96px)}
+.phero__row{flex-wrap:nowrap}
+.phero__aside{min-width:0}
+@media (min-width:1181px){.phero__aside{flex:0 1 420px}}
+.phero__aside .btn{max-width:100%}
+
+/* аренда: фото в карточке (исходник небольшой, на всю ширину не растягиваем) */
+.phero--split .phero__row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:56px}
+.phero--split .phero__text{display:grid;gap:22px;justify-items:start}
+.phero--split .h1{margin-top:0;font-size:clamp(60px,6.8vw,104px)}
+.phero--split .lead{max-width:520px}
+.phero__photo{position:relative;margin:0;border-radius:28px;overflow:hidden;border:1px solid rgba(255,255,255,.12);aspect-ratio:771/524;box-shadow:0 40px 90px rgba(0,0,0,.5)}
+.phero__photo img{width:100%;height:100%;object-fit:cover}
+.phero__photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(3,7,13,.45))}
+
+/* подвал: создание сайта слева от политики, по левому краю телефона */
+.foot__legal{display:flex;justify-content:space-between;gap:24px;width:420px}
+.foot__made{color:#6f8597}
+@media (max-width:1180px){.foot__legal{width:auto}}
+
+/* карта: показываем сразу */
+.map{background:#0a1622}
+.map__frame{display:block}
+.map__frame iframe{display:block;position:absolute;inset:0;width:100%;height:100%}
+
+/* первый экран: контакты и волны — только телефон/планшет */
+.hero__contact,.hero__waves,.br-sm{display:none}
+@media (max-width:860px){
+  .hero__contact{display:flex;align-items:center;gap:10px}
+  .hero__tel{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 18px 0 14px;border-radius:99px;background:rgba(11,26,38,.5);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);font:600 16px/1 var(--sans);white-space:nowrap}
+  .hero__tel svg{width:20px;height:20px;color:var(--aqua)}
+  .hero__contact .ico{display:grid;place-items:center;width:48px;height:48px;flex:none;border-radius:50%;background:rgba(11,26,38,.5);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:var(--aqua)}
+  .hero__contact .ico svg{width:22px;height:22px}
+  .hero__waves{display:block;position:absolute;left:0;right:0;bottom:0;height:200px;z-index:-1;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent,#000 55%);mask-image:linear-gradient(180deg,transparent,#000 55%)}
+  .hero__waves i{position:absolute;left:0;right:0;height:120px;background:var(--waves) repeat-x 0 0/312px 120px;animation:drift 12s linear infinite}
+  .hero__waves i:nth-child(1){bottom:70px;opacity:.9}
+  .hero__waves i:nth-child(2){bottom:35px;opacity:.65;animation-duration:18s;animation-direction:reverse}
+  .hero__waves i:nth-child(3){bottom:0;opacity:.45;animation-duration:25s}
+  .hero__inner{padding-bottom:70px}
+}
+@media (max-width:560px){
+  .br-sm{display:inline}
+  .logo{font-size:19px}
+  .logo__wave{width:38px;top:-4px}
+  .head{padding-left:18px}
+  .hero__contact{flex-wrap:wrap}
+}
+
+/* одинаковые отступы между блоками на телефоне */
+@media (max-width:860px){
+  .sec{padding:60px 0 0}
+  .sec--tight{padding:44px 0 0}
+  .phero{padding-bottom:0}
+  .phero+.sec--tight{padding-top:32px}
+  .dive{display:block;min-height:0;margin:60px 0 0;padding:0}
+  .dive__inner{padding-top:56px;padding-bottom:56px}
+  .dive--end{margin-top:60px}
+  .dive--end .dive__inner{padding-bottom:64px}
+  .foot{margin-top:56px}
+  .foot__col+.foot__col{padding-left:24px}
+  .foot__legal{justify-content:flex-start;gap:20px;flex-wrap:wrap}
+  .phero--split .phero__row{grid-template-columns:1fr;gap:32px}
+  .phero--split .h1{font-size:clamp(44px,13vw,84px)}
+}
+@media (max-width:860px){
+  .hero__shade{background:
+    linear-gradient(180deg,rgba(3,7,13,.5) 0,rgba(3,7,13,.25) 30%,rgba(3,7,13,.5) 55%,rgba(3,7,13,.85) 80%,#03070d 100%)}
+  .hero__label{text-shadow:0 1px 14px rgba(2,10,20,.85)}
+  .dive{margin-top:36px}
+  .dive__inner{padding-top:24px;padding-bottom:24px}
+  .dive--end{margin-top:36px}
+  .dive--end .dive__inner{padding-bottom:40px}
+  .dive+.sec{padding-top:36px}
+}
+
+@media (max-width:560px){
+  .h1{font-size:clamp(38px,10.6vw,76px)}
+  .h1--md{font-size:clamp(30px,8.6vw,56px)}
+  .phero--split .h1{font-size:clamp(44px,13vw,84px)}
+}
+@media (max-width:380px){.h1{font-size:10.2vw}.h1--md{font-size:8.2vw}}
+
+.h1--nw .acc{white-space:nowrap}
+.phero--split .h1{margin-bottom:.6em}
+.map__frame{background:none}
