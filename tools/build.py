@@ -11,7 +11,7 @@ import pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / '_src'
-VER = '9'
+VER = '10'
 
 
 def part(name):

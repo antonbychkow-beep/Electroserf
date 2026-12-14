@@ -57,6 +57,17 @@ export function bindCards(root = document) {
 const head = $('#head');
 const onScroll = () => head.classList.toggle('is-scrolled', scrollY > 40);
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
+// мобильное меню
+const burger = $('.head__burger');
+const setMenu = open => {
+  head.classList.toggle('is-open', open);
+  burger.setAttribute('aria-expanded', open);
+  burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+};
+burger?.addEventListener('click', () => setMenu(!head.classList.contains('is-open')));
+$$('.nav a, .nav button', head).forEach(a => a.addEventListener('click', () => setMenu(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+matchMedia('(min-width:1181px)').addEventListener('change', e => e.matches && setMenu(false));
 // на странице каталога подсвечиваем выбранную категорию
 const qcat = new URLSearchParams(location.search).get('cat');
 if (document.body.dataset.page === 'catalog' && qcat) {
