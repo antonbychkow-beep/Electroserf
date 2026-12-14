@@ -892,3 +892,17 @@ input:not([type=checkbox]):focus{outline:none;border-color:var(--aqua);backgroun
 .h1--nw .acc{white-space:nowrap}
 .phero--split .h1{margin-bottom:.6em}
 .map__frame{background:none}
+
+/* телефон в закреплённой шапке на телефоне */
+@media (max-width:860px){
+  .head__tel{display:block;font-size:15px}
+}
+@media (max-width:420px){
+  .head{gap:10px}
+  .head__tel{font-size:14px}
+}
+@media (max-width:370px){
+  .head__tel{font-size:13px}
+  .logo{font-size:17px}
+  .logo__wave{width:32px}
+}
